@@ -1,0 +1,20 @@
+[project]
+name = "django_news_project"
+version = "0.1.0"
+description = "Веб-приложение для публикации новостей"
+requires-python = ">=3.8"
+
+dependencies = [
+    "django>=4.2",
+    "python-dotenv>=1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest",
+    "pytest-django",
+]

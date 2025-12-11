@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация успешна{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; text-align: center;">
+    <div class="alert alert-success" style="margin-bottom: 2rem; padding: 2rem;">
+        <h1 style="font-size: 2rem; margin-bottom: 1rem; color: #22543d;">🎉 Регистрация успешна!</h1>
+        <p style="font-size: 1.1rem; color: #2d3748; margin-bottom: 1.5rem;">
+            Ваш аккаунт был успешно создан. Теперь вы можете войти в систему и начать публиковать новости.
+        </p>
+        <a href="{% url 'login' %}" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1.1rem;">
+            Войти в систему
+        </a>
+    </div>
+    
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.1);">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #333;">Что дальше?</h2>
+        <div style="text-align: left;">
+            <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                <span style="background: #48bb78; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">1</span>
+                <div>
+                    <h3 style="margin: 0; color: #333;">Войдите в систему</h3>
+                    <p style="color: #666; margin: 0.25rem 0 0 0;">Используйте ваше имя пользователя и пароль</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                <span style="background: #4299e1; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">2</span>
+                <div>
+                    <h3 style="margin: 0; color: #333;">Создайте первую новость</h3>
+                    <p style="color: #666; margin: 0.25rem 0 0 0;">Поделитесь важной информацией с другими пользователями</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: start; gap: 1rem;">
+                <span style="background: #ed8936; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">3</span>
+                <div>
+                    <h3 style="margin: 0; color: #333;">Изучите другие новости</h3>
+                    <p style="color: #666; margin: 0.25rem 0 0 0;">Читайте и комментируйте публикации других авторов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'home' %}" class="btn btn-secondary">На главную</a>
+    </div>
+</div>
+{% endblock %}

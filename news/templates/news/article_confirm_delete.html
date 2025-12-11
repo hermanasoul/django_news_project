@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление новости{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; text-align: center;">
+    <h1 style="font-size: 2rem; margin-bottom: 1.5rem; color: #333;">Удаление новости</h1>
+    
+    <div class="alert alert-error" style="margin-bottom: 2rem;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Вы уверены, что хотите удалить эту новость?</h3>
+        <p><strong>"{{ object.title }}"</strong></p>
+    </div>
+    
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.1); margin-bottom: 2rem;">
+        <p style="color: #666; margin-bottom: 1.5rem;">Автор: {{ object.author.username }}</p>
+        <p style="color: #666; margin-bottom: 1.5rem;">Создано: {{ object.created_at|date:"d.m.Y H:i" }}</p>
+        <div style="text-align: left; background: #f7fafc; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;">
+            <p style="color: #444;"><strong>Содержимое:</strong></p>
+            <p>{{ object.get_short_content }}</p>
+        </div>
+    </div>
+    
+    <form method="post" style="margin-bottom: 1.5rem;">
+        {% csrf_token %}
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+            <button type="submit" class="btn btn-danger" style="padding: 0.75rem 2rem;">Да, удалить</button>
+            <a href="{% url 'article_detail' object.pk %}" class="btn btn-secondary" style="padding: 0.75rem 2rem;">Отмена</a>
+        </div>
+    </form>
+    
+    <p style="color: #999; font-size: 0.9rem;">
+        ⚠️ Это действие нельзя отменить. Новость будет удалена безвозвратно.
+    </p>
+</div>
+{% endblock %}
